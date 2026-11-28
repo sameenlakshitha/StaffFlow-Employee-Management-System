@@ -23,3 +23,11 @@ async function checkSession() {
     }
     return data.session;
 }
+
+async function protectPage() {
+    const session = await checkSession();
+    if (session) {
+        document.body.style.visibility = "visible";
+    }
+    return session;
+}
