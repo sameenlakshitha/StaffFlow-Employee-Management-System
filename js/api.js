@@ -1,7 +1,9 @@
 //Backend API communication
 
-const API_BASE = "https://your-api-domain.com/api/EmployeeApp";
+const API_BASE = "https://lswkpukickzawgnzyjlx.supabase.co/rest/v1";
+const API_KEY = "sb_publishable_J9FbDNi0Nh8Xz3IfViN7WQ_HDiUDRbJ";
 const HEADERS = {
+    "apikey": API_KEY,
     "Content-Type": "application/json"
 };
 async function apiGet(path) {
