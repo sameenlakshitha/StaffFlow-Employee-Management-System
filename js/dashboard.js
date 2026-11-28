@@ -31,7 +31,6 @@ const salaryChart = new Chart(salaryCanvas, {
 });
 
 //Doughnut chart
-
 const employmentCanvas = document.getElementById("employmentChart");
 const employmentChart = new Chart(employmentCanvas, {
     type: "doughnut",
@@ -55,3 +54,69 @@ const employmentChart = new Chart(employmentCanvas, {
         }
     }
 });
+
+
+// Temporary employee data
+const recentEmployees = [
+    {
+        fullName: "Kasun Perera",
+        email: "kasun@example.com",
+        department: "IT",
+        designation: "Software Engineer",
+        employeeType: "Permanent",
+        salary: 120000
+    },
+    {
+        fullName: "Amaya Silva",
+        email: "amaya@example.com",
+        department: "HR",
+        designation: "HR Executive",
+        employeeType: "Contract",
+        salary: 85000
+    },
+    {
+        fullName: "Nimal Fernando",
+        email: "nimal@example.com",
+        department: "Finance",
+        designation: "Accountant",
+        employeeType: "Permanent",
+        salary: 95000
+    },
+    {
+        fullName: "Dinithi Jayasinghe",
+        email: "dinithi@example.com",
+        department: "Sales",
+        designation: "Sales Assistant",
+        employeeType: "Part-time",
+        salary: 45000
+    }
+];
+// Display recent employees
+const recentEmployeesBody = document.getElementById("recentEmployeesBody");
+let tableRows = "";
+recentEmployees.forEach(employee => {
+    const initials = employee.fullName.split(" ").map(name => name[0]).join("");
+    const typeClass = employee.employeeType.toLowerCase();
+    tableRows += `
+        <tr>
+            <td>
+                <div class="employee-details">
+                    <div class="employee-avatar">${initials}</div>
+                    <div>
+                        <p class="employee-name">${employee.fullName}</p>
+                        <span class="employee-email">${employee.email}</span>
+                    </div>
+                </div>
+            </td>
+            <td>${employee.department}</td>
+            <td>${employee.designation}</td>
+            <td>
+                <span class="type-badge ${typeClass}">
+                    ${employee.employeeType}
+                </span>
+            </td>
+            <td>Rs. ${employee.salary.toLocaleString("en-LK")}</td>
+        </tr>
+    `;
+});
+recentEmployeesBody.innerHTML = tableRows;
