@@ -527,3 +527,49 @@ body {
     border-color: var(--primary);
     box-shadow: none;
 }
+
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.action-btn {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.view-btn {
+    background: #f1f5f9;
+    color: #64748b;
+}
+.view-btn:hover {
+    background: #64748b;
+    color: var(--white);
+}
+.edit-btn {
+    background: #e0e7ff;
+    color: var(--primary);
+}
+.edit-btn:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+.delete-btn {
+    background: #fee2e2;
+    color: var(--danger);
+}
+.delete-btn:hover {
+    background: var(--danger);
+    color: var(--white);
+}
+.action-btn:hover {
+    transform: translateY(-2px);
+}
