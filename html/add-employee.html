@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StaffFlow | Employees</title>
+    <title>StaffFlow | Add Employee</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 
     <!-- Bootstrap CSS -->
@@ -33,11 +33,11 @@
                 <i class="bi bi-grid-1x2-fill"></i>
                 <span>Dashboard</span>
             </a>
-            <a href="employees.html" class="nav-link active">
+            <a href="employees.html" class="nav-link">
                 <i class="bi bi-people"></i>
                 <span>Employees</span>
             </a>
-            <a href="add-employee.html" class="nav-link">
+            <a href="add-employee.html" class="nav-link active">
                 <i class="bi bi-person-plus"></i>
                 <span>Add Employee</span>
             </a>
@@ -78,68 +78,109 @@
             </div>
         </header>
 
+
         <section class="dashboard-content">
-            <div class="employee-page-heading">
-                <div class="page-heading">
-                    <p class="breadcrumb-text">Pages / Employees</p>
-                    <h1>Employees</h1>
-                    <p class="page-description">
-                        Manage and organize your workforce.
-                    </p>
-                </div>
-                <a href="add-employee.html" class="add-employee-btn">
-                    <i class="bi bi-plus-lg"></i>
-                    Add Employee
-                </a>
+            <div class="page-heading">
+                <p class="breadcrumb-text">Pages / Add Employee</p>
+                <h1>Add Employee</h1>
+                <p class="page-description">
+                    Register a new employee to your workforce.
+                </p>
             </div>
-            <div class="employee-management-card">
-                <div class="table-heading">
-                    <div>
-                        <h5>All Employees</h5>
-                        <p>View and manage employee records</p>
+            <form id="employeeForm">
+                <!-- Personal Information -->
+                <div class="form-card">
+                    <div class="form-card-heading">
+                        <div class="form-heading-icon">
+                            <i class="bi bi-person"></i>
+                        </div>
+                        <div>
+                            <h5>Personal Information</h5>
+                            <p>Enter the employee's personal details.</p>
+                        </div>
                     </div>
-                    <span class="employee-count" id="employeeCount">
-                        0 Employees
-                    </span>
-                </div>
-                <div class="employee-filters">
-                    <div class="filter-search">
-                        <i class="bi bi-search"></i>
-                        <input type="search" id="employeeSearch" placeholder="Search employees...">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label for="fullName" class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" id="fullName" placeholder="Enter full name"
+                                maxlength="150" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" class="form-control" id="email" placeholder="Enter email address"
+                                required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" placeholder="07XXXXXXXX" maxlength="10"
+                                pattern="[0-9]{10}">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="gender" class="form-label">Gender</label>
+                            <select class="form-select" id="gender">
+                                <option value="">Select gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
                     </div>
-                    <select class="form-select" id="departmentFilter">
-                        <option value="">All Departments</option>
-                    </select>
-                    <select class="form-select" id="typeFilter">
-                        <option value="">All Employment Types</option>
-                        <option value="Permanent">Permanent</option>
-                        <option value="Contract">Contract</option>
-                        <option value="Part-time">Part-time</option>
-                    </select>
                 </div>
-                <div class="table-responsive">
-                    <table class="table employee-table align-middle">
-                        <thead>
-                            <tr>
-                                <th>Employee</th>
-                                <th>Department</th>
-                                <th>Designation</th>
-                                <th>Employment Type</th>
-                                <th>Monthly Salary</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="employeeTableBody">
-                            <tr>
-                                <td colspan="6" class="text-center py-5">
-                                    No employees loaded
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <!-- Employment Information -->
+                <div class="form-card">
+                    <div class="form-card-heading">
+                        <div class="form-heading-icon">
+                            <i class="bi bi-briefcase"></i>
+                        </div>
+                        <div>
+                            <h5>Employment Information</h5>
+                            <p>Configure the employee's job details.</p>
+                        </div>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label for="departmentId" class="form-label">Department *</label>
+                            <select class="form-select" id="departmentId" required>
+                                <option value="">Select department</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="designationId" class="form-label">Designation *</label>
+                            <select class="form-select" id="designationId" required>
+                                <option value="">Select designation</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="employeeType" class="form-label">Employment Type *</label>
+                            <select class="form-select" id="employeeType" required>
+                                <option value="">Select employment type</option>
+                                <option value="Permanent">Permanent</option>
+                                <option value="Contract">Contract</option>
+                                <option value="Part-time">Part-time</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="dateOfJoining" class="form-label">Date of Joining</label>
+                            <input type="date" class="form-control" id="dateOfJoining">
+                        </div>
+                        <div class="col-12">
+                            <label for="salary" class="form-label">Monthly Salary (Rs.) *</label>
+                            <input type="number" class="form-control" id="salary" placeholder="Enter monthly salary"
+                                min="0" step="0.01" required>
+                        </div>
+                    </div>
                 </div>
-            </div>
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <a href="employees.html" class="cancel-btn">Cancel</a>
+                    <button type="submit" class="add-employee-btn">
+                        <i class="bi bi-check-lg"></i>
+                        Save Employee
+                    </button>
+                </div>
+            </form>
         </section>
+
 
 
     </main>
@@ -150,7 +191,7 @@
     <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/app.js"></script>
-    <script src="../js/employees.js"></script>
+    <script src="../js/add-employee.js"></script>
 </body>
 
 </html>
