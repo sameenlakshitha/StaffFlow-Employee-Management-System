@@ -1,0 +1,25 @@
+async function login(email, password) {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+    if (error) {
+        throw new Error(error.message);
+    }
+    return data;
+}
+async function logout() {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) {
+        throw new Error(error.message);
+    }
+    window.location.replace("login.html");
+}
+async function checkSession() {
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error || !data.session) {
+        window.location.replace("login.html");
+        return null;
+    }
+    return data.session;
+}
