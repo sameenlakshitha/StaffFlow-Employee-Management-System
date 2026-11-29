@@ -144,9 +144,68 @@
                 </div>
             </div>
         </section>
-
-
     </main>
+
+
+    <!-- Employee Details Modal -->
+    <div class="modal fade" id="employeeDetailsModal" tabindex="-1" aria-labelledby="employeeModalTitle"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content employee-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="employeeModalTitle">Employee Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-employee-profile">
+                        <div class="modal-avatar" id="viewAvatar"></div>
+                        <div>
+                            <h4 id="viewFullName"></h4>
+                            <p id="viewDesignation"></p>
+                            <span class="type-badge" id="viewEmployeeType"></span>
+                        </div>
+                    </div>
+                    <div class="row g-4 employee-info-grid">
+                        <div class="col-6">
+                            <label>Employee ID</label>
+                            <p id="viewId"></p>
+                        </div>
+                        <div class="col-6">
+                            <label>Department</label>
+                            <p id="viewDepartment"></p>
+                        </div>
+                        <div class="col-6">
+                            <label>Email Address</label>
+                            <p id="viewEmail"></p>
+                        </div>
+                        <div class="col-6">
+                            <label>Phone Number</label>
+                            <p id="viewPhone"></p>
+                        </div>
+                        <div class="col-6">
+                            <label>Gender</label>
+                            <p id="viewGender"></p>
+                        </div>
+                        <div class="col-6">
+                            <label>Date of Joining</label>
+                            <p id="viewJoiningDate"></p>
+                        </div>
+                    </div>
+                    <div class="modal-salary">
+                        <label>Monthly Salary</label>
+                        <h3 id="viewSalary"></h3>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="add-employee-btn" id="modalEditButton">
+                        <i class="bi bi-pencil-square"></i> Edit Employee
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 
 
 

@@ -1,5 +1,7 @@
 //Employee listing, searching, editing and deleting
-
+const urlParams = new URLSearchParams(window.location.search);
+const employeeId = urlParams.get("id");
+const isEditMode = employeeId !== null;
 
 // Temporary employee data
 let employees = [];
@@ -76,10 +78,22 @@ function viewEmployee(id) {
     console.log("View Employee ID:", id);
 }
 function editEmployee(id) {
-    console.log("Edit Employee ID:", id);
+    window.location.href = `add-employee.html?id=${id}`;
 }
-function deleteEmployee(id) {
-    console.log("Delete Employee ID:", id);
+async function deleteEmployee(id) {
+    const confirmed = confirm("Are you sure you want to delete this employee?");
+    if (!confirmed) return;
+    try {
+        const result = await apiDelete(`/employees?id=eq.${id}`);
+        if (!result || result.length === 0) {
+            throw new Error("Employee was not deleted.");
+        }
+        alert("Employee deleted successfully!");
+        await loadEmployees();
+    } catch (error) {
+        console.error(error);
+        alert("Failed to delete employee.");
+    }
 }
 
 async function loadEmployees() {
