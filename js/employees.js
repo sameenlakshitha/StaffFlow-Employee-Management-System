@@ -7,6 +7,9 @@ const isEditMode = employeeId !== null;
 let employees = [];
 
 const employeeTableBody = document.getElementById("employeeTableBody");
+const employeeSearch = document.getElementById("employeeSearch");
+const departmentFilter = document.getElementById("departmentFilter");
+const typeFilter = document.getElementById("typeFilter");
 const employeeCount = document.getElementById("employeeCount");
 
 function displayEmployees(employeeList) {
@@ -71,12 +74,62 @@ async function initializePage() {
         await loadEmployees();
     }
 }
+async function initializePage() {
+    const session = await checkSession();
+    if (!session) return;
+    try {
+        await loadDepartmentFilters();
+        await loadEmployees();
+    } catch (error) {
+        console.error(error);
+        alert("Failed to initialize employees page.");
+    }
+}
 initializePage();
 
 
-function viewEmployee(id) {
-    console.log("View Employee ID:", id);
+
+async function viewEmployee(id) {
+    try {
+        const data = await apiGet(
+            `/employees?id=eq.${id}&select=*,departments(name),designations(name)`
+        );
+        if (!data || data.length === 0) {
+            throw new Error("Employee not found.");
+        }
+        const employee = data[0];
+        const initials = employee.full_name.trim().split(/\s+/)
+            .slice(0, 2).map(name => name[0]).join("").toUpperCase();
+        document.getElementById("viewAvatar").textContent = initials;
+        document.getElementById("viewFullName").textContent = employee.full_name;
+        document.getElementById("viewDesignation").textContent = employee.designations?.name || "N/A";
+        document.getElementById("viewId").textContent = "EMP-" + String(employee.id).padStart(3, "0");
+        document.getElementById("viewDepartment").textContent = employee.departments?.name || "N/A";
+        document.getElementById("viewEmail").textContent = employee.email;
+        document.getElementById("viewPhone").textContent = employee.phone || "N/A";
+        document.getElementById("viewGender").textContent = employee.gender || "N/A";
+        document.getElementById("viewJoiningDate").textContent = employee.date_of_joining || "N/A";
+        document.getElementById("viewSalary").textContent =
+            "Rs. " + Number(employee.salary).toLocaleString("en-LK", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        const typeBadge = document.getElementById("viewEmployeeType");
+        typeBadge.textContent = employee.employee_type;
+        typeBadge.className = "type-badge " + employee.employee_type.toLowerCase();
+        document.getElementById("modalEditButton").onclick = () => {
+            editEmployee(employee.id);
+        };
+        const modal = bootstrap.Modal.getOrCreateInstance(
+            document.getElementById("employeeDetailsModal")
+        );
+        modal.show();
+    } catch (error) {
+        console.error(error);
+        alert("Failed to load employee details.");
+    }
 }
+
 function editEmployee(id) {
     window.location.href = `add-employee.html?id=${id}`;
 }
@@ -110,9 +163,50 @@ async function loadEmployees() {
             employeeType: employee.employee_type,
             salary: Number(employee.salary)
         }));
-        displayEmployees(employees);
+        filterEmployees();
     } catch (error) {
         console.error(error);
         alert("Failed to load employees.");
     }
+}
+
+async function loadDepartmentFilters() {
+    const departments = await apiGet("/departments?select=*&order=name.asc");
+    departmentFilter.innerHTML = '<option value="">All Departments</option>';
+    departments.forEach(department => {
+        const option = document.createElement("option");
+        option.value = department.name;
+        option.textContent = department.name;
+        departmentFilter.appendChild(option);
+    });
+}
+
+function filterEmployees() {
+    const searchText = employeeSearch.value.toLowerCase().trim();
+    const selectedDepartment = departmentFilter.value;
+    const selectedType = typeFilter.value;
+    const filteredEmployees = employees.filter(employee => {
+        const matchesSearch =
+            employee.fullName.toLowerCase().includes(searchText) ||
+            employee.email.toLowerCase().includes(searchText) ||
+            String(employee.id).includes(searchText);
+        const matchesDepartment =
+            selectedDepartment === "" ||
+            employee.department === selectedDepartment;
+        const matchesType =
+            selectedType === "" ||
+            employee.employeeType === selectedType;
+        return matchesSearch && matchesDepartment && matchesType;
+    });
+    displayEmployees(filteredEmployees);
+}
+
+employeeSearch.addEventListener("input", filterEmployees);
+departmentFilter.addEventListener("change", filterEmployees);
+typeFilter.addEventListener("change", filterEmployees);
+
+function escapeHtml(value) {
+    const element = document.createElement("div");
+    element.textContent = String(value ?? "");
+    return element.innerHTML;
 }
