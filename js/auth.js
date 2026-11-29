@@ -31,3 +31,14 @@ async function protectPage() {
     }
     return session;
 }
+
+async function handleLogout() {
+    const confirmed = confirm("Are you sure you want to logout?");
+    if (confirmed) {
+        try {
+            await logout();
+        } catch (error) {
+            alert(error.message);
+        }
+    }
+}
