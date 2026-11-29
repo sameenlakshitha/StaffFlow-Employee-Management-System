@@ -2,44 +2,7 @@
 
 
 // Temporary employee data
-const employees = [
-    {
-        id: 1,
-        fullName: "Kasun Perera",
-        email: "kasun@example.com",
-        department: "IT",
-        designation: "Software Engineer",
-        employeeType: "Permanent",
-        salary: 120000
-    },
-    {
-        id: 2,
-        fullName: "Amaya Silva",
-        email: "amaya@example.com",
-        department: "HR",
-        designation: "HR Executive",
-        employeeType: "Contract",
-        salary: 85000
-    },
-    {
-        id: 3,
-        fullName: "Nimal Fernando",
-        email: "nimal@example.com",
-        department: "Finance",
-        designation: "Accountant",
-        employeeType: "Permanent",
-        salary: 95000
-    },
-    {
-        id: 4,
-        fullName: "Dinithi Jayasinghe",
-        email: "dinithi@example.com",
-        department: "Sales",
-        designation: "Sales Assistant",
-        employeeType: "Part-time",
-        salary: 45000
-    }
-];
+let employees = [];
 
 const employeeTableBody = document.getElementById("employeeTableBody");
 const employeeCount = document.getElementById("employeeCount");
@@ -100,7 +63,13 @@ function displayEmployees(employeeList) {
     employeeCount.textContent = employeeList.length + " Employees";
 }
 
-displayEmployees(employees);
+async function initializePage() {
+    const session = await checkSession();
+    if (session) {
+        await loadEmployees();
+    }
+}
+initializePage();
 
 
 function viewEmployee(id) {
@@ -111,4 +80,25 @@ function editEmployee(id) {
 }
 function deleteEmployee(id) {
     console.log("Delete Employee ID:", id);
+}
+
+async function loadEmployees() {
+    try {
+        const data = await apiGet(
+            "/employees?select=*,departments(name),designations(name)&order=id.desc"
+        );
+        employees = data.map(employee => ({
+            id: employee.id,
+            fullName: employee.full_name,
+            email: employee.email,
+            department: employee.departments?.name || "N/A",
+            designation: employee.designations?.name || "N/A",
+            employeeType: employee.employee_type,
+            salary: Number(employee.salary)
+        }));
+        displayEmployees(employees);
+    } catch (error) {
+        console.error(error);
+        alert("Failed to load employees.");
+    }
 }
