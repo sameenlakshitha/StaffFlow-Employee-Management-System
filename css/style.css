@@ -1154,3 +1154,69 @@ body.dark-mode {
     }
 }
 
+/* Page Loading Animation */
+.dashboard-content {
+    animation: fadeIn 0.4s ease;
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Card Hover Effects */
+.stat-card,
+.department-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stat-card:hover,
+.department-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Button Animations */
+.action-btn,
+.add-employee-btn,
+.view-all-btn,
+.logout-btn {
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.action-btn:hover,
+.add-employee-btn:hover,
+.view-all-btn:hover {
+    transform: translateY(-2px);
+}
+.action-btn:active,
+.add-employee-btn:active,
+.view-all-btn:active {
+    transform: scale(0.95);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #6366f1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
