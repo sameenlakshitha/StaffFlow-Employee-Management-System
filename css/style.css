@@ -998,3 +998,88 @@ body {
     background-color: #6366f1;
     border-color: #6366f1;
 }
+
+/* Dark Mode */
+body.dark-mode {
+    background-color: #0f172a;
+    color: #f1f5f9;
+}
+.dark-mode .main-content,
+.dark-mode .dashboard-content {
+    background-color: #0f172a;
+}
+.dark-mode .topbar,
+.dark-mode .stat-card,
+.dark-mode .chart-card,
+.dark-mode .recent-employees,
+.dark-mode .employee-management-card,
+.dark-mode .form-card,
+.dark-mode .department-card,
+.dark-mode .settings-card {
+    background-color: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+}
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode h4,
+.dark-mode h5,
+.dark-mode h6,
+.dark-mode .employee-name,
+.dark-mode .stat-value {
+    color: #f1f5f9;
+}
+.dark-mode .page-description,
+.dark-mode .breadcrumb-text,
+.dark-mode .stat-label,
+.dark-mode .stat-description,
+.dark-mode .employee-email,
+.dark-mode .chart-card p,
+.dark-mode .table-heading p,
+.dark-mode .settings-item p,
+.dark-mode .settings-profile p,
+.dark-mode .admin-info small {
+    color: #94a3b8;
+}
+.dark-mode .form-control,
+.dark-mode .form-select,
+.dark-mode .search-box,
+.dark-mode .filter-search,
+.dark-mode .search-box input,
+.dark-mode .filter-search input {
+    background-color: #0f172a;
+    border-color: #334155;
+    color: #f1f5f9;
+}
+.dark-mode input::placeholder {
+    color: #94a3b8;
+}
+.dark-mode .employee-table {
+    --bs-table-bg: #1e293b;
+    --bs-table-color: #f1f5f9;
+    --bs-table-border-color: #334155;
+    --bs-table-hover-bg: #334155;
+    --bs-table-hover-color: #ffffff;
+}
+.dark-mode .employee-table th {
+    background-color: #0f172a;
+    color: #94a3b8;
+}
+.dark-mode .settings-item {
+    border-color: #334155;
+}
+.dark-mode .menu-toggle,
+.dark-mode .notification-btn {
+    color: #f1f5f9;
+    background-color: transparent;
+}
+.dark-mode .modal-content {
+    background-color: #1e293b;
+    color: #f1f5f9;
+    border-color: #334155;
+}
+.dark-mode .modal-header,
+.dark-mode .modal-footer {
+    border-color: #334155;
+}

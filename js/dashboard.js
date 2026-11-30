@@ -1,5 +1,9 @@
 //Dashboard statistics and charts
 
+const isDarkMode = localStorage.getItem("staffFlowTheme") === "dark";
+Chart.defaults.color = isDarkMode ? "#94a3b8" : "#64748b";
+Chart.defaults.borderColor = isDarkMode ? "#334155" : "#e2e8f0";
+
 //Bar chart
 const salaryCanvas = document.getElementById("salaryChart");
 const salaryChart = new Chart(salaryCanvas, {
