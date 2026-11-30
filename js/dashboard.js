@@ -5,10 +5,10 @@ const salaryCanvas = document.getElementById("salaryChart");
 const salaryChart = new Chart(salaryCanvas, {
     type: "bar",
     data: {
-        labels: ["IT", "HR", "Finance", "Sales", "Operations"],
+        labels: [],
         datasets: [{
             label: "Monthly Salary (Rs.)",
-            data: [4000000, 1500000, 2800000, 2100000, 1800000],
+            data: [],
             backgroundColor: "#6366f1",
             borderRadius: 6,
             borderSkipped: false
@@ -120,3 +120,53 @@ recentEmployees.forEach(employee => {
     `;
 });
 recentEmployeesBody.innerHTML = tableRows;
+
+
+async function loadDashboard() {
+    try {
+        const [employees, departments] = await Promise.all([
+            apiGet("/employees?select=*"),
+            apiGet("/departments?select=*")
+        ]);
+        const totalEmployees = employees.length;
+        const totalDepartments = departments.length;
+        const totalSalary = employees.reduce((total, employee) =>
+            total + Number(employee.salary), 0
+        );
+        const averageSalary = totalEmployees > 0
+            ? totalSalary / totalEmployees
+            : 0;
+        document.getElementById("totalEmployees").textContent = totalEmployees;
+        document.getElementById("totalDepartments").textContent = totalDepartments;
+        document.getElementById("totalSalary").textContent =
+            "Rs. " + totalSalary.toLocaleString("en-LK");
+        document.getElementById("averageSalary").textContent =
+            "Rs. " + averageSalary.toLocaleString("en-LK", {
+                maximumFractionDigits: 2
+            });
+        updateSalaryChart(employees, departments);
+    } catch (error) {
+        console.error(error);
+        alert("Failed to load dashboard statistics.");
+    }
+}
+
+async function initializePage() {
+    const session = await checkSession();
+    if (session) {
+        await loadDashboard();
+    }
+}
+initializePage();
+
+function updateSalaryChart(employees, departments) {
+    const departmentNames = departments.map(department => department.name);
+    const departmentSalaries = departments.map(department => {
+        return employees
+            .filter(employee => employee.department_id === department.id)
+            .reduce((total, employee) => total + Number(employee.salary), 0);
+    });
+    salaryChart.data.labels = departmentNames;
+    salaryChart.data.datasets[0].data = departmentSalaries;
+    salaryChart.update();
+}
