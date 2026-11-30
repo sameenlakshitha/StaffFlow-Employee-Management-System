@@ -14,23 +14,25 @@ function displayEmployees(employeeList) {
     let tableRows = "";
     employeeList.forEach(employee => {
         const initials = employee.fullName.split(" ").map(name => name[0]).join("");
-        const typeClass = employee.employeeType.toLowerCase();
+        const allowedTypes = ["permanent", "contract", "part-time"];
+        const type = employee.employeeType.toLowerCase();
+        const typeClass = allowedTypes.includes(type) ? type : "";
         tableRows += `
             <tr>
                 <td>
                     <div class="employee-details">
-                        <div class="employee-avatar">${initials}</div>
+                        <div class="employee-avatar">${escapeHtml(initials)}</div>
                         <div>
-                            <p class="employee-name">${employee.fullName}</p>
-                            <span class="employee-email">${employee.email}</span>
+                            <p class="employee-name">${escapeHtml(employee.fullName)}</p>
+                            <span class="employee-email">${escapeHtml(employee.email)}</span>
                         </div>
                     </div>
                 </td>
-                <td>${employee.department}</td>
-                <td>${employee.designation}</td>
+                <td>${escapeHtml(employee.department)}</td>
+                <td>${escapeHtml(employee.designation)}</td>
                 <td>
                     <span class="type-badge ${typeClass}">
-                        ${employee.employeeType}
+                        ${escapeHtml(employee.employeeType)}
                     </span>
                 </td>
                 <td>Rs. ${employee.salary.toLocaleString("en-LK")}</td>
