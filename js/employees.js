@@ -1,7 +1,5 @@
 //Employee listing, searching, editing and deleting
-const urlParams = new URLSearchParams(window.location.search);
-const employeeId = urlParams.get("id");
-const isEditMode = employeeId !== null;
+
 
 // Temporary employee data
 let employees = [];
@@ -68,21 +66,57 @@ function displayEmployees(employeeList) {
     employeeCount.textContent = employeeList.length + " Employees";
 }
 
-async function initializePage() {
-    const session = await checkSession();
-    if (session) {
-        await loadEmployees();
-    }
-}
+// async function initializePage() {
+//     const session = await checkSession();
+//     if (session) {
+//         await loadEmployees();
+//     }
+// }
+// async function initializePage() {
+//     const session = await checkSession();
+//     if (!session) return;
+//     try {
+//         await loadDepartmentFilters();
+//         const params = new URLSearchParams(window.location.search);
+//         const selectedDepartment = params.get("department");
+//         if (selectedDepartment) {
+//             departmentFilter.value = selectedDepartment;
+//         }
+//         await loadEmployees();
+//     } catch (error) {
+//         console.error(error);
+//         alert("Failed to initialize employees page.");
+//     }
+// }
+// async function initializePage() {
+//     const session = await checkSession();
+//     if (!session) return;
+//     await loadDepartmentFilters();
+//     const urlParams = new URLSearchParams(window.location.search);
+//     const department = urlParams.get("department");
+//     const search = urlParams.get("search");
+//     if (department) {
+//         document.getElementById("departmentFilter").value = department;
+//     }
+//     if (search) {
+//         document.getElementById("employeeSearch").value = search;
+//     }
+//     await loadEmployees();
+// }
+
 async function initializePage() {
     const session = await checkSession();
     if (!session) return;
     try {
         await loadDepartmentFilters();
         const params = new URLSearchParams(window.location.search);
-        const selectedDepartment = params.get("department");
-        if (selectedDepartment) {
-            departmentFilter.value = selectedDepartment;
+        const department = params.get("department");
+        const search = params.get("search");
+        if (department) {
+            departmentFilter.value = department;
+        }
+        if (search) {
+            employeeSearch.value = search;
         }
         await loadEmployees();
     } catch (error) {
@@ -90,8 +124,6 @@ async function initializePage() {
         alert("Failed to initialize employees page.");
     }
 }
-initializePage();
-
 
 
 async function viewEmployee(id) {
@@ -215,3 +247,4 @@ function escapeHtml(value) {
     element.textContent = String(value ?? "");
     return element.innerHTML;
 }
+initializePage();

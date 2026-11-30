@@ -17,3 +17,16 @@ function applyTheme(theme) {
 const savedTheme = localStorage.getItem("staffFlowTheme") || "light";
 applyTheme(savedTheme);
 
+const globalSearch = document.querySelector(".search-box input");
+if (globalSearch) {
+    globalSearch.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            const searchValue = globalSearch.value.trim();
+            if (searchValue !== "") {
+                window.location.href =
+                    `employees.html?search=${encodeURIComponent(searchValue)}`;
+            }
+        }
+    });
+}
