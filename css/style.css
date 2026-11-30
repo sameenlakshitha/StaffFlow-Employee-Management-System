@@ -1083,3 +1083,74 @@ body.dark-mode {
 .dark-mode .modal-footer {
     border-color: #334155;
 }
+
+/* Tablet Responsiveness */
+@media (max-width: 991px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        z-index: 1050;
+    }
+    .sidebar.collapsed {
+        transform: translateX(0);
+        width: 250px;
+    }
+    .main-content,
+    .main-content.expanded {
+        margin-left: 0;
+        width: 100%;
+    }
+    .dashboard-content {
+        padding: 20px;
+    }
+}
+/* Mobile Responsiveness */
+@media (max-width: 576px) {
+    .dashboard-content {
+        padding: 15px;
+    }
+    .topbar {
+        padding: 12px;
+    }
+    .topbar-right {
+        gap: 10px;
+    }
+    .admin-info {
+        display: none;
+    }
+    .search-box {
+        width: 140px;
+        min-width: 0;
+    }
+    .search-box input {
+        width: 100%;
+        min-width: 0;
+    }
+    .page-heading h1 {
+        font-size: 24px;
+    }
+    .stat-value {
+        font-size: 24px;
+    }
+    .employee-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .employee-filters > * {
+        width: 100%;
+    }
+    .department-grid {
+        grid-template-columns: 1fr;
+    }
+    .form-card,
+    .settings-card {
+        padding: 16px;
+    }
+    .form-actions {
+        flex-wrap: wrap;
+    }
+    .table-responsive {
+        overflow-x: auto;
+    }
+}
+
