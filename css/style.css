@@ -854,3 +854,78 @@ body {
 .employee-modal .add-employee-btn {
     border: none;
 }
+
+/* Departments Page */
+.department-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+.department-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.department-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+.department-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+.department-card h5 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.department-card small {
+    color: #64748b;
+}
+.department-stats {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 20px 0;
+    margin: 20px 0;
+}
+.department-stats p {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+.department-stats h3 {
+    font-size: 25px;
+    font-weight: 700;
+    margin: 0;
+}
+.department-payroll p {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+.department-payroll h5 {
+    font-size: 18px;
+    color: #6366f1;
+}
+.department-view-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    color: #6366f1;
+    font-size: 13px;
+    font-weight: 600;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 16px;
+    margin-top: 20px;
+}

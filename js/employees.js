@@ -79,6 +79,11 @@ async function initializePage() {
     if (!session) return;
     try {
         await loadDepartmentFilters();
+        const params = new URLSearchParams(window.location.search);
+        const selectedDepartment = params.get("department");
+        if (selectedDepartment) {
+            departmentFilter.value = selectedDepartment;
+        }
         await loadEmployees();
     } catch (error) {
         console.error(error);

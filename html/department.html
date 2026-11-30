@@ -6,13 +6,162 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StaffFlow | Departments</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 
 <body style="visibility: hidden;">
+    <!-- <h1>Welcome to StaffFlow</h1> -->
+
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">
+                <i class="bi bi-people-fill"></i>
+            </div>
+            <span>StaffFlow</span>
+        </a>
+        <p class="menu-label">WORKSPACE</p>
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-link">
+                <i class="bi bi-grid-1x2-fill"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="employees.html" class="nav-link">
+                <i class="bi bi-people"></i>
+                <span>Employees</span>
+            </a>
+            <a href="add-employee.html" class="nav-link">
+                <i class="bi bi-person-plus"></i>
+                <span>Add Employee</span>
+            </a>
+            <a href="department.html" class="nav-link active">
+                <i class="bi bi-building"></i>
+                <span>Departments</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="bi bi-gear"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="handleLogout()">
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Logout</span>
+            </button>
+            <p>StaffFlow v1.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
+                <i class="bi bi-list"></i>
+            </button>
+            <div class="topbar-right">
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="search" placeholder="Search employees..." aria-label="Search employees">
+                </div>
+                <button class="notification-btn" aria-label="Notifications">
+                    <i class="bi bi-bell"></i>
+                </button>
+                <div class="admin-profile">
+                    <div class="admin-avatar">A</div>
+                    <div class="admin-info">
+                        <h6>Admin</h6>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+            <div class="page-heading">
+                <p class="breadcrumb-text">Pages / Departments</p>
+                <h1>Departments</h1>
+                <p class="page-description">Explore and manage your organizational structure.</p>
+            </div>
+            <div class="department-grid" id="departmentGrid">
+                <p>Loading departments...</p>
+            </div>
+        </section>
+    </main>
 
 
+    <!-- Employee Details Modal -->
+    <div class="modal fade" id="employeeDetailsModal" tabindex="-1" aria-labelledby="employeeModalTitle"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content employee-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="employeeModalTitle">Employee Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-employee-profile">
+                        <div class="modal-avatar" id="viewAvatar"></div>
+                        <div>
+                            <h4 id="viewFullName"></h4>
+                            <p id="viewDesignation"></p>
+                            <span class="type-badge" id="viewEmployeeType"></span>
+                        </div>
+                    </div>
+                    <div class="row g-4 employee-info-grid">
+                        <div class="col-6">
+                            <label>Employee ID</label>
+                            <p id="viewId"></p>
+                        </div>
+                        <div class="col-6">
+                            <label>Department</label>
+                            <p id="viewDepartment"></p>
+                        </div>
+                        <div class="col-6">
+                            <label>Email Address</label>
+                            <p id="viewEmail"></p>
+                        </div>
+                        <div class="col-6">
+                            <label>Phone Number</label>
+                            <p id="viewPhone"></p>
+                        </div>
+                        <div class="col-6">
+                            <label>Gender</label>
+                            <p id="viewGender"></p>
+                        </div>
+                        <div class="col-6">
+                            <label>Date of Joining</label>
+                            <p id="viewJoiningDate"></p>
+                        </div>
+                    </div>
+                    <div class="modal-salary">
+                        <label>Monthly Salary</label>
+                        <h3 id="viewSalary"></h3>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="add-employee-btn" id="modalEditButton">
+                        <i class="bi bi-pencil-square"></i> Edit Employee
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/app.js"></script>
     <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script>
