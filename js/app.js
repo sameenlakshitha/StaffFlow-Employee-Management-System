@@ -25,7 +25,7 @@ if (globalSearch) {
             const searchValue = globalSearch.value.trim();
             if (searchValue !== "") {
                 window.location.href =
-                    `employees.html?search=${encodeURIComponent(searchValue)}`;
+                    `/html/employees.html?search=${encodeURIComponent(searchValue)}`;
             }
         }
     });

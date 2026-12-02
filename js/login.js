@@ -11,7 +11,7 @@ loginForm.addEventListener("submit", async event => {
     loginError.classList.add("d-none");
     try {
         await login(email, password);
-        window.location.replace("index.html");
+        window.location.replace("/html/index.html");
     } catch (error) {
         loginError.textContent = error.message;
         loginError.classList.remove("d-none");

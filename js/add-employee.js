@@ -75,7 +75,7 @@ employeeForm.addEventListener("submit", async event => {
             await apiPost("/employees", employee);
             alert("Employee registered successfully!");
         }
-        window.location.href = "employees.html";
+        window.location.href = "/html/employees.html";
     } catch (error) {
         console.error(error);
         alert("Failed to save employee.");
@@ -126,7 +126,7 @@ async function initializePage() {
     } catch (error) {
         console.error(error);
         alert("Failed to initialize employee form.");
-        window.location.replace("employees.html");
+        window.location.replace("/html/employees.html");
     }
 }
 initializePage();

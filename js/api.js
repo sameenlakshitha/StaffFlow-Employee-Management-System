@@ -6,7 +6,7 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, API_KEY);
 async function apiRequest(path, method = "GET", body = null) {
     const { data, error } = await supabaseClient.auth.getSession();
     if (error || !data.session) {
-        window.location.replace("login.html");
+        window.location.replace("/html/login.html");
         throw new Error("Authentication required");
     }
     const headers = {

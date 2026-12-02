@@ -65,7 +65,7 @@ function displayDepartments(departments, employees, designations) {
                     <h5>Rs. ${totalSalary.toLocaleString("en-LK")}</h5>
                 </div>
                 <a class="department-view-btn"
-                    href="employees.html?department=${encodeURIComponent(department.name)}">
+                    href="/html/employees.html?department=${encodeURIComponent(department.name)}">
                     View Employees
                     <i class="bi bi-arrow-right"></i>
                 </a>

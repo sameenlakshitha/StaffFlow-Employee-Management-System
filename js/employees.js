@@ -170,7 +170,7 @@ async function viewEmployee(id) {
 }
 
 function editEmployee(id) {
-    window.location.href = `add-employee.html?id=${id}`;
+    window.location.href = `/html/add-employee.html?id=${id}`;
 }
 async function deleteEmployee(id) {
     const confirmed = confirm("Are you sure you want to delete this employee?");
